@@ -75,5 +75,5 @@ jobs:
         run: |
           printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           trap 'docker logout ghcr.io' EXIT
-          docker push "$IMAGE"
+          docker push --platform linux/amd64 "$IMAGE"
           printf 'Образ в GHCR: `%s`\n' "$IMAGE" >> "$GITHUB_STEP_SUMMARY"
